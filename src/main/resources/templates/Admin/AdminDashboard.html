@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+
+    <main>
+        
+
+        <div class="row">
+            <div class="col-sm-7 card  m-4" style="border-radius: 20px;">
+                <h2 class="mt-4">Todays Sales</h2>
+                <p>Sales Summary</p>
+                <div class="row p-2 g-3">
+                    <div class="col-sm-3 card" style="background-color: rgb(242, 169, 169); border-radius: 10px;">
+                        <div class=" p-3 shadow">
+                            <p>Total Sales</p>
+                            <h2>$1k</h2>
+                            <p>Last day +8%</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 card " style="background-color: rgb(248, 250, 175); border-radius: 10px;">
+                        <div class=" p-3 shadow">
+                            <p >Total Orders</p>
+                            <h2 >300</h2>
+                            <p>Last day +5%</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 card" style="background-color: rgb(208, 247, 148); border-radius: 10px;">
+                        <div class=" p-3 shadow">
+                            <p >Sold</p>
+                            <h2 >5</h2>
+                            <p>Last day +1.2%</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 card" style="background-color: rgb(231, 191, 231); border-radius: 10px;">
+                        <div class="p-3 shadow ">
+                            <p >Customers</p>
+                            <h2 >8</h2>
+                            <p >Last day +0.5%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4 card m-3" style="border-radius: 20px;">
+                <div class=" shadow  ">
+                    <h3>Visitor Insights</h3>
+                    <canvas id="visitorChart" ></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-5 card m-3" style="border-radius: 20px;">
+                <div class=" p-3 shadow ">
+                    <h3 class="text-sm font-semibold">Revenue</h3>
+                    <canvas id="revenueChart" class="w-full h-[80%]"></canvas>
+                </div>
+            </div>
+            <div class="col-sm-3 card m-3" style="border-radius: 20px;">
+                <div class=" p-3 shadow ">
+                    <h3> Customer Satisfaction</h3>
+                    <canvas id="satisfactionChart" class="mt-5"></canvas>
+                </div>
+            </div>
+            <div class="col-sm-3 card m-3" style="border-radius: 20px;">
+                <div class="p-3 shadow ">
+                    <h3>Target & Reality</h3>
+                    <canvas id="targetChart" class="mt-5"></canvas>
+                </div>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            new Chart(document.getElementById('visitorChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [
+                        { label: 'Loyal Customers', data: [300, 320, 310, 280, 290, 360, 340, 330, 310, 280, 270, 250], borderColor: '#8e44ad', fill: false },
+                        { label: 'New Customers', data: [260, 240, 210, 180, 220, 290, 370, 350, 320, 310, 290, 230], borderColor: '#e74c3c', fill: false },
+                        { label: 'Unique Customers', data: [320, 310, 290, 300, 310, 320, 340, 330, 320, 300, 280, 210], borderColor: '#2ecc71', fill: false }
+                    ]
+                },
+                options: { responsive: true }
+            });
+
+            new Chart(document.getElementById('revenueChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [{ label: 'Revenue', data: [12000, 18000, 22000, 15000, 17000, 20000, 25000], backgroundColor: '#3498db' }]
+                },
+                options: { responsive: true }
+            });
+
+            new Chart(document.getElementById('satisfactionChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [
+                        { label: 'Satisfied', data: [50, 55, 60, 70, 75, 80, 85], borderColor: '#1abc9c', fill: true },
+                        { label: 'Complaints', data: [10, 12, 9, 8, 7, 6, 5], borderColor: '#2980b9', fill: true }
+                    ]
+                },
+                options: { responsive: true }
+            });
+
+            new Chart(document.getElementById('targetChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [
+                        { label: 'Target', data: [10000, 12000, 13000, 14000, 15000, 16000, 17000], backgroundColor: '#f1c40f' },
+                        { label: 'Reality', data: [9500, 11500, 12500, 13000, 14800, 15500, 16823], backgroundColor: '#2ecc71' }
+                    ]
+                },
+                options: { responsive: true }
+            });
+        </script>
+    </main>
+
+
+</body>
+
+</html>

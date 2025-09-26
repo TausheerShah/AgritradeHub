@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" th:fragment="layout(content)">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Agritrade_Hub</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}" />
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+		integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+	<link rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+
+	<style>
+		.navbar-nav .nav-link:hover {
+			color: green;
+		}
+
+		.dropdown-menu .dropdown-item:hover {
+			color: green;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container-fluid ">
+		<div class="row sticky-top" style="background-color:white;">
+			<div class="col-sm-12 mx-auto shadow  ">
+				<nav class="navbar navbar-expand-lg bg-body-white">
+					<div class="container-fluid">
+						<a class="navbar-brand " href="#"><img src="image//logo1.jpg" alt="Not Found Image"
+								height="70vh"></a>
+						<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+							data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+							aria-expanded="false" aria-label="Toggle navigation">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+
+						<div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+							<ul class="navbar-nav fw-bold  mb-2 mb-lg-0 ">
+								<li class="nav-item"><a class="nav-link active ps-4 fs-5" aria-current="page"
+										href="/">Home</a></li>
+								<li class="nav-item"><a class="nav-link active ps-4 fs-5" href="/about">About</a></li>
+								<li class="nav-item"><a class="nav-link active ps-4 fs-5" href="/OurServices">Our
+										Services</a></li>
+								<li class="nav-item"><a class="nav-link active fs-5 ps-4"
+										href="/FarmerRegistration">Farmer
+										Registration</a></li>
+								<li class="nav-item dropdown"><a class="nav-link active dropdown-toggle fs-5 ps-4"
+										href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										Login </a>
+									<ul class="dropdown-menu ">
+										<li><a class="dropdown-item " href="/adminLogin">Admin Login</a></li>
+										<li><a class="dropdown-item" href="/farmerLogin">Farmer Login</a></li>
+
+										<li><a class="dropdown-item" href="/merchantLogin">Merchant Login</a></li>
+									</ul>
+								</li>
+								<li class="nav-item"><a class="nav-link active me-end fs-5 pe-5 ps-4"
+										href="/ContactUs">Conatct
+										Us</a></li>
+
+							</ul>
+							<button class="btn btn-outline-success bg-success text-light fs-5 me-5 ps-4"
+								type="submit"><a href="/merchantregistration"
+									style="text-decoration: none; color: white;">Be a Merchant</a></button>
+						</div>
+					</div>
+				</nav>
+			</div>
+		</div>
+
+
+		<!-- main content -->
+		<div id="main" th:replace="${content}"></div>
+
+
+		<!-- footer Section Start -->
+		<div class="row bg-black text-light ">
+			<div class="col-sm-11 mx-auto ">
+				<div class="row mt-5 ">
+					<div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 px-5 ps-5">
+						<h2 class="mt-3">AgriTradeHub</h2>
+						<div class="div" style="border: 1px solid green;"></div>
+						<p class="mt-4">
+							Vikas Nagar , Lucknow <br> Uttar Pradesh , India 226022
+						</p>
+						<p>
+							<span class="fw-bold" style="color: rgb(118, 169, 216);"> <i class="fa-solid fa-phone"></i>
+								Phone</span>
+							<span>91+ 6306191602</span> <br> <span class="fw-bold" style="color: rgb(118, 169, 216);"><i
+									class="fa-solid fa-envelope"></i> Email : </span> <span>agritrade@gmail.com</span>
+						</p>
+
+
+
+					</div>
+					<div class="col-sm-3 px-5">
+						<h5 class="mt-4">Usefull Links</h5>
+						<div class="div" style="border: 1px solid green;"></div>
+						<ul class="list-group list-group-flush mt-3">
+							<a href="/" style="text-decoration: none;">
+								<li class="list-group">Home</li>
+							</a>
+							<a href="/about" style="text-decoration: none;">
+								<li class="list-group">About Us</li>
+							</a>
+							<a href="" style="text-decoration: none;">
+								<li class="list-group">Services</li>
+							</a>
+							<a href="" style="text-decoration: none;">
+								<li class="list-group">Term And Services</li>
+							</a>
+							<a href="" style="text-decoration: none;">
+								<li class="list-group">Privacy Policy</li>
+							</a>
+
+
+						</ul>
+					</div>
+					<div class="col-sm-3 px-5">
+						<h5 class="mt-4">Our Services</h5>
+						<div class="div" style="border: 1px solid green;"></div>
+						<ul class="list-group list-group-flush mt-3">
+							<li class="list-group">Secure Login</li>
+							<li class="list-group">Live Product Listings</li>
+							<li class="list-group">Easy Order Management</li>
+							<li class="list-group">Marketing</li>
+							<li class="list-group">Category-wise Product Filtering</li>
+
+
+						</ul>
+					</div>
+					<div class="col-sm-3 px-5">
+						<h5 class="mt-4">Follow Us</h5>
+						<div class="div" style="border: 1px solid green ;"></div>
+						<ul class="list-group list-group-flush mt-3">
+							<li class="list-group"><a href="https://www.facebook.com/" style="text-decoration: none;">
+									<i class="fa-brands fa-facebook"></i> Facebook</a></li>
+							<li class="list-group"><a href="https://www.instagram.com/" style="text-decoration: none;">
+									<i class="fa-brands fa-instagram"></i> Instagram</a></li>
+							<li class="list-group"><a href="https://www.twitter.com/" style="text-decoration: none;"> <i
+										class="fa-brands fa-twitter"></i> Twitter</a></li>
+							<li class="list-group"><a href="https://www.linkedin.com/" style="text-decoration: none;">
+									<i class="fa-brands fa-linkedin"></i> Linkedin</a></li>
+							<li class="list-group"><a href="https://www.youtube.com/" style="text-decoration: none;"> <i
+										class="fa-brands fa-youtube"></i> Youtube</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-sm-11 mx-auto">
+					<div class="row  px-4">
+						<div class="col-sm-6">
+							<h6 style="color: rgb(130, 213, 148);">Developed & Design by
+								@ Tausheer Alam Shah</h6>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- footer Section end -->
+
+
+
+	</div>
+
+	<script type="text/javascript" src="js/main.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+		crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js"
+		integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ=="
+		crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+	<script>
+  $(document).ready(function(){
+    $(".owl-carousel").owlCarousel({
+      loop: true,
+      margin: 20,
+      responsiveClass: true,
+      autoplay: true,
+      autoplayTimeout: 3000,
+      smartSpeed: 800,
+      responsive: {
+        0: { items: 1 },
+        600: { items: 2 },
+        1000: { items: 2 }
+      }
+    });
+  });
+</script>
+
+</body>
+
+</html>

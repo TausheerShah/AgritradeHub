@@ -1,0 +1,63 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-header bg-success p-0 text-white fw-bold text-center">
+                            <h3>Manage Farmers</h3>
+                        </div>
+                        <div th:if="${msg}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                       <span th:text="${msg}" > </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="example">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr.No</th>
+                                            <th>ProfilePic</th>
+                                            <th>Farmer Name</th>
+                                            <th>Email</th>
+                                            <th>Contact.No</th>
+                                            <th>Aadhar.No</th>
+                                            <th>PanCard.No</th>
+                                            <th>Address</th>
+                                            <th>Reg.Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="f, srno: ${farmerList}">
+                                            <td th:text="${srno.index+1}"class="text-center">1</td>
+                                            <td>@.</td>
+                                            <td th:text="${f.name}">abcd</td>
+                                            <td th:text="${f.email}">avc@gamil.com</td>
+                                            <td th:text="${f.contactNumber}">1234567890</td>
+                                            <td th:text="${f.aadharNumber}">220010115412</td>
+                                            <td th:text="${f.panCard}">AVCDE4567N</td>
+                                            <td th:text="${f.address}">Unknown Address</td>
+                                            <td th:text="${f.regDate}">DD/MM/YYYY</td>
+                                            <td>
+                                                <a href="#" th:if="${f.status.name()=='PENDING'}" class="btn btn-warning btn-sm" th:text="${f.status}"></a>
+                                                <a href="#" th:if="${f.status.name()=='APPROVED'}" class="btn btn-success btn-sm" th:text="${f.status}"></a>
+                                                <a href="#" th:if="${f.status.name()=='DISABLED'}" class="btn btn-danger btn-sm" th:text="${f.status}"></a>
+                                                
+                                            </td>
+                                            <td>
+                                                <a href="#" class="btn btn-success btn-sm">Edit</a>
+                                                <a th:href="@{DeleteFarmer(id=${f.id})}" onclick=" return confirm('Are you sure want to delete')" class="btn btn-danger btn-sm">Delete</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Contact_Us</title>
+</head>
+
+<!-- <style>
+   #card2 .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 300px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+     #card2 .card h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+   #card2 .card h5 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #777;
+    }
+
+     #card2 .card p {
+      font-size: 14px;
+      color: #555;
+      opacity: 0;
+      max-height: 0;
+      transition: all 0.4s ease;
+    }
+
+     #card2 .card:hover {
+      transform: translateY(-5px);
+    }
+
+    #card2 .card:hover p {
+      opacity: 1;
+      max-height: 200px;
+      margin-top: 10px;
+    }
+
+</style> -->
+
+<body>
+  <main>
+    <div class="row  " style="
+             background-image: url('image/back.jpg');
+             background-size: cover;
+             min-height: 90vh;">
+      <div class="col-sm-10 m-auto ">
+        <h1 class="fw-bold text-center text-light pt-5 display-2">
+          &nbsp;Contact<span class="text-success fw-bold"> Us</span>
+        </h1>
+        <h5 class="text-center text-light pb-5">
+          <a href="/" style="color: white; text-decoration: none;">Home</a>
+          <span> &nbsp;Contact</span>
+        </h5>
+      </div>
+    </div>
+
+   
+
+    <div class="row position relative" style="background-image: url('image/about1.jpg');">
+      <div class="col-sm-8   p-5  ">
+        <form th:object="${enquiry}"  class=" shadow p-5" method="post" th:action="@{/ContactUs}" style="width: 100%;  padding-left: 100px; background-color: rgb(228, 247, 199);border-radius: 10px;">
+          <h2 class="mb-4 ">Contact Us</h2>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="Name" class="form-label"> Name</label>
+              <input th:field="${enquiry.name}" type="text" class="form-control" id="name"
+                placeholder="Enter Your Name">
+            </div>
+            <div class=" col-sm-6 mb-3">
+              <label for="contactNumber" class="form-label">Contact Number</label>
+              <input th:field="${enquiry.contactNumber}" type="text" class="form-control" id="contactNumber" placeholder="Enter your contact Number">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="gender" class="form-label">Gender</label>
+              <select th:field="${enquiry.gender}" class="form-control" id="gender" name="gender">
+                <option value=" disabled selected">Enter Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            
+            <div class="col-sm-6 mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input th:field="${enquiry.email}" type="email" class="form-control" id="email" placeholder="example@youremail.com">
+            </div>
+
+
+            <div class=" col-sm-6 mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input th:field="${enquiry.subject}" type="text" class="form-control" id="subject" placeholder="General Question">
+            </div>
+
+
+
+
+            <div class="col-sm-6 mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea th:field="${enquiry.message}" class="form-control" id="message" rows="1" placeholder="Type your message..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning rounded-pill px-4">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+     <div class="row mt-4">
+      <div class="col-sm-11 mx-auto">
+        <div class="row">
+          <div class="col-sm-4 mt-3">
+            <div class="card p-4" id="card2">
+              <a href="/"><img src="image/pro-logo.gif" alt="" height="100px" class="text-center"></a>
+              <h2 class="px-3">OUR PROFILE</h2>
+              <p class="px-5">Share your mission, values, and identity—put a bold logo
+                here later!</p>
+            </div>
+          </div>
+          <div class="col-sm-4 mt-3">
+            <div class="card p-4" id="card2">
+              <a href="/"><img src="image/pro-logo.gif" alt="" height="100px" class="text-center"></a>
+              <h2 class="px-3">ECO SOLUTIONS</h2>
+              <p class="px-5">Highlight eco-friendly innovations, sustainable products, or
+                services.</p>
+            </div>
+          </div>
+          <div class="col-sm-4 mt-3">
+            <div class="card p-4" id="card2">
+              <a href="/"><img src="image/pro-logo.gif" alt="" height="100px" class="text-center"></a>
+              <h2 class="px-3">PURE ORGANIC</h2>
+              <p class="px-5">Promote your pure organic offerings with powerful visual
+                branding.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-11 mx-auto">
+        <div class="stats-section">
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>2016</h3>
+              <p>Founded</p>
+            </div>
+            <div class="stat-card">
+              <h3>1000+</h3>
+              <p>Designs Created</p>
+            </div>
+            <div class="stat-card">
+              <h3>200+</h3>
+              <p>Employees</p>
+            </div>
+            <div class="stat-card">
+              <h3>190</h3>
+              <p>Countries</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </main>
+</body>
+
+</html>

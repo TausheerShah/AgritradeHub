@@ -1,0 +1,72 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card">
+					<div
+						class="card-header bg-success p-0 text-white fw-bold text-center">
+						<h3>View All Orders and Payment Details</h3>
+					</div>
+					<div th:if="${msg}"
+						class="alert alert-danger alert-dismissible fade show"
+						role="alert">
+						<span th:text="${msg}"> </span>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"
+							aria-label="Close"></button>
+					</div>
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-bordered" id="example">
+								<thead>
+									<tr>
+
+										<th>Sr. No</th>
+										<th>Seller Name</th>
+										<th>Seller Contact</th>
+										<th>Seller Address</th>
+										<th>Buyer Name</th>
+										<th>Product Name</th>
+										<th>Product Image</th>
+										<th>Product Category</th>
+										<th>Product Price</th>
+										<th>Total Payment</th>
+										<th>Quantity</th>
+										<th>Order ID</th>
+										<th>Order Date</th>
+										<th>Deliver Date</th>
+										<th>Status</th>
+									</tr>
+
+
+								</thead>
+								<tbody>
+									<tr th:each="o , srno :${orderList}">
+										<td th:text="${srno.index+1}">101</td>
+										<td th:text="${o.order.farmer.name}">Wheat</td>
+										<td>50</td>
+										<td>Merchant A</td>
+										<td>Farmer X</td>
+										<td>2025-08-01</td>
+										<td>₹5000</td>
+										<td>Completed</td>
+										<td>2025-08-02</td>
+										<td></td>
+										<td>Wheat</td>
+										<td>Wheat</td>
+										<td>Wheat</td>
+										<td>Wheat</td>
+
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>

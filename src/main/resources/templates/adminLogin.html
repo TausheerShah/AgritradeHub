@@ -1,0 +1,68 @@
+
+<html lang="en"  th:replace="~{base::layout(~{::main})}">
+
+<body>
+     <main>
+
+
+        <div class="row  " style="
+             background-image: url('image/back.jpg');
+             background-size: cover;
+             min-height: 90vh;">
+            <div class="col-sm-10 m-auto ">
+                <h1 class="fw-bold text-center text-light pt-5 display-2">
+                    &nbsp;Admin<span class="text-success fw-bold"> Login</span>
+                </h1>
+                <h5 class="text-center text-light pb-5">
+                    <a href="/" style="color: white; text-decoration: none;">Home</a>
+                    <span> &nbsp;Admin Login</span>
+                </h5>
+            </div>
+
+            <div class="row position relative" style="background-image: url('image/about1.jpg');">
+                <div class="col-sm-6  p-5 mx-auto ">
+                    <div th:if="${msg}" class="alert alert-warning alert-dismissible fade show" role="alert">
+                       <span th:text="${msg}" > </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <form class=" shadow p-5" action="/adminLogin" method="post"
+                        style="width: 100%;  padding-left: 100px; background-color: rgb(228, 247, 199); border-radius: 20px;">
+                        <div class="row bg-light">
+                            <h2 class=" col-sm-8 mb-4 mt-4">Admin Login </h2>
+                            <div class="col-sm-4">
+                                <img src="image/logo1.jpg" alt="" height="100px">
+                            </div>
+
+                            <div class="mt-2" style="border: 2px solid yellowgreen;"></div>
+                        </div>
+                        <div class="my-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                placeholder="example@youremail.com">
+                            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Enter Password</label>
+                            <input type="password" class="form-control" id="password" name="password"
+                                placeholder="Abcd@1234">
+                        </div>
+
+                        <div>
+                            <p class="form-text"><a href="" style="text-decoration: none;">Forget Password?</a></p>
+                            <small>
+                                <p>Don't have a account ? <a href="" style="text-decoration: none;">Register Here</a>
+                                </p>
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn-warning rounded-pill px-4">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+
+
+        </div>
+    </main>
+</body>
+</html>

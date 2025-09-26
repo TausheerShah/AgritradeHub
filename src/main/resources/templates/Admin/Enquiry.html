@@ -1,0 +1,62 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+    <main>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header bg-success p-0 text-white fw-bold text-center">
+                        <h3>Enquiries</h3>
+                    </div>
+
+                    <div th:if="${msg}" class="alert alert-primary alert-dismissible fade show" role="alert">
+                        <span th:text="${msg}"> </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sr.No</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Contact.No</th>
+                                        <th>Gender</th>
+                                        <th>Enquiry.Date</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="e, srno: ${enquiryList}">
+                                        <td th:text="${srno.index+1}" class="text-center">1</td>
+                                        <td th:text="${e.name}">ubaid</td>
+                                        <td th:text="${e.email}">abc@gmail.com</td>
+                                        <td th:text="${e.contactNumber}">5454844548</td>
+                                        <td th:text="${e.gender}">djkhgfkj</td>
+                                        <td th:text="${e.enquiryDate}">DD/MM/YYYY</td>
+                                        <td th:text="${e.subject}">subject</td>
+                                        <td th:text="${e.message}">i wjdfuf</td>
+                                        <td>
+
+                                            <a th:href="@{DeleteEnquiry(id=${e.id})}"
+                                                onclick=" return confirm('Are you sure want to delete')"
+                                                class="btn btn-danger btn-sm">Delete</a>
+                                        </td>
+
+                                    </tr>
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{Merchant/Merchantbase::layout(~{::main})}">
+
+<head>
+
+
+</head>
+
+<body>
+	<main>
+		<div class="row">
+			<div class="col-md-2 p-1">
+    <div class="card shadow p-2">
+        <h5>📁 Categories</h5>
+        <ul class="list-group">
+            <li class="list-group-item p-0 border-0">
+                <a href="MerchantDashboard"
+                   class="border border-success p-2 px-3 m-2 d-block fw-bold">All</a>
+            </li>
+            <li class="list-group-item p-0 border-0" th:each="cate : ${categories}">
+                <a th:href="@{MerchantDashboard(category=${cate.categoryName})}"
+                   th:text="${cate.categoryName}"
+                   class="border border-success p-2 px-3 m-2 d-block fw-bold"></a>
+            </li>
+        </ul>
+    </div>
+</div>
+			<div class="col-md-10">
+				<div class="row d-flex flex-wrap">
+					<div class="col-md-3 d-flex" th:each="product : ${productsList}">
+						<div class="card shadow  flex-fill d-flex flex-column" style="border-radius: 20px;">
+							<div class="card-header text-center">
+								<img th:src="@{'/Product_Image/' + ${product.ProductImage}}" alt="Image Not Found"
+									style="width: 250px; height: 150px; object-fit: cover; border-radius: 10px;" />
+							</div>
+							<div class="card-body flex-grow-1">
+								<h5>
+									Product Name : <span th:text="${product.productName}"></span>
+								</h5>
+								<p>
+									Seller : <span th:text="${product.farmer.name}"></span>
+								</p> 
+							</div>
+							<div class="card-footer text-center">
+								<a th:href="@{BuyProduct(id=${product.id})}" class="btn btn-success">Buy Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>

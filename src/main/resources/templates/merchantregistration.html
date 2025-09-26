@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <main>
+
+        <div class="row  " style="
+             background-image: url('image/back.jpg');
+             background-size: cover;
+             min-height: 90vh;">
+            <div class="col-sm-10 m-auto ">
+                <h1 class="fw-bold text-center text-light pt-5 display-2">
+                    &nbsp;Merchant <span class="text-success fw-bold">Registration</span>
+                </h1>
+                <h5 class="text-center text-light pb-5">
+                    <a href="/" style="color: white; text-decoration: none;">Home</a>
+                    <span> &nbsp; Merchant Registration</span>
+                </h5>
+            </div>
+        </div>
+
+
+        <div class="row position relative" style="background-image: url('image/about1.jpg');">
+            <div class="col-sm-8 shadow   p-5  ">
+
+                 <div th:if="${msg}" class="alert alert-primary alert-dismissible fade show" role="alert">
+                       <span th:text="${msg}" > </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                <form th:object="${userDto}" method="post" action="" class=" shadow p-5 "
+                    style="width: 100%;  padding-left: 100px; background-color: rgb(228, 247, 199); border-radius: 20px;">
+                    <h2 class=" text-center ">Merchant Registration</h2>
+                    <div class="mb-4" style="border: 2px solid rgb(183, 223, 124);"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Enter Your Name</label>
+                            <input th:field="${userDto.name}" type="text" pattern="[A-Za-z ]{5,50}"
+                                title="only letters , min 5 character" class="form-control" id="name"
+                                placeholder="Enter Your Name" required>
+
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="contactNumber" class="form-label">Contact Number</label>
+                            <input th:field="${userDto.contactNumber}" type="text" maxlength="10" pattern="\d{10}"
+                                class="form-control" id="contactNumber" placeholder="Contact Number" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="aadharNumber" class="form-label">Enter Adhar Number</label>
+                            <input th:field="${userDto.aadharNumber}" type="text" maxlength="12" pattern="\d{12}"
+                                class="form-control" id="aadharNumber" placeholder="Adhar Number" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="panNumber" class="form-label">Enter Pan Card Number</label>
+                            <input th:field="${userDto.panCard}" type="text" maxlength="10" pattern="\d{A-za-z 10}"
+                                class="form-control" id="panNumber" placeholder="Pan Card Number" required>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label for="merchantType" class="form-label">Enter Merchant Type</label>
+                            <select th:field="${userDto.merchantType}"  class="form-control"id="merchantType" name="merchantType" required>
+                                <option value="disabled selected"  >Enter Merchant Type </option>
+                                <option value="Retail Merchants">Retail Merchants</option>
+                                <option value="Wholesale Merchants">Wholesale Merchants</option>
+                                <option value="Ditributer Merchants">Ditributer Merchants</option>
+                                <option value="Supplier Merchants">Supplier Merchants</option>
+                                <option value="Service Merchants">Service Merchants</option>
+                                <option value="Other Merchants">Other Merchants</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6 mb-4">
+                            <label for="gstNumber" class="form-label">Enter GST Number</label>
+                            <input th:field="${userDto.gstNO}" type="text" maxlength="15" class="form-control" id="gstNo" placeholder="Enter GST Number" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="email" class="form-label">Enter Your Email</label>
+                            <input th:field="${userDto.email}" type="email" class="form-control" id="email"
+                                onkeyup="ch()" placeholder="Enter Your Email" required>
+                            <small id="msg"></small>
+
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="password" class="form-label">Enter Your Password</label>
+                            <input th:field="${userDto.password}" type="password" class="form-control" id="password"
+                                placeholder="Enter your Password" required p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Address</label>
+                            <textarea th:field="${userDto.address}" class="form-control" id="message" rows="4"
+                                placeholder="Type your message..." required></textarea>
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-warning rounded-pill px-4 ">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+       
+
+    </main>
+</body>
+
+</html>

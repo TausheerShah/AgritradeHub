@@ -1,0 +1,71 @@
+<html th:replace="~{Farmer/Farmerbase::layout(~{::main})}">
+
+<body>
+    <main>
+        <div class="row">
+            <div class="col-sm-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-success">
+                        <h4 class="text-center">Add Products</h4>
+
+                    </div>
+                    <div th:if="${msg}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <span th:text="${msg}"> </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <div class="card-body">
+                        <form th:object="${products}" action="" method="post" name="Image"
+                            enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Add Product Name</label>
+                                    <input th:field="${product.productName}" type="text" class="form-control" id=""
+                                        name="productname" placeholder="Enter Product Name">
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Select Product Category</label>
+                                    <select th:field="${product.category}" name="" id="" class="form-control" required>
+                                        <option value="">...Select Category...</option>
+                                        <option value="" th:each="cate : ${categories}" th:text="${cate.categoryName}"
+                                            th:value="${cate.categoryName}">Option 1</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Enter Product Quantity(in kg)</label>
+                                    <input th:field="${product.quantity}" type="text" class="form-control" id=""
+                                        name="quantity" placeholder="Enter Product Quantity(in kg)">
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Enter Product Price (price/unit)</label>
+                                    <input th:field="${product.pricePerUnit}" type="text" class="form-control" id=""
+                                        name="pricePerUnit" placeholder="Enter Product Price (price/unit)">
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Offer in Percentage(%)</label>
+                                    <input th:field="${product.OfferPrice}" type="text" class="form-control" id=""
+                                        name="OfferPrice" placeholder="Offer in Percentage(%)">
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label for="" class="fw-bold">Enter Product Image</label>
+                                    <input type="file" class="form-control" id="Image" name="Image">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12 text-center">
+                                    <button type="submit" class="btn btn-primary ">Add Product</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+</body>
+
+</html>
